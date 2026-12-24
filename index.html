@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple and interactive task management application">
+    <title>TaskFlow | To-Do List</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">MY PRODUCTIVITY SPACE</p>
+                <h1>Task<span>Flow</span></h1>
+                <p class="subtitle">Organize your day. Achieve your goals.</p>
+            </div>
+
+            <div class="date-box">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <section class="task-summary" aria-label="Task statistics">
+            <div class="summary-card">
+                <span>Total Tasks</span>
+                <h2 id="total-count">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span>Active Tasks</span>
+                <h2 id="active-count">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span>Completed</span>
+                <h2 id="completed-count">0</h2>
+            </div>
+        </section>
+
+        <section class="task-input-section">
+            <h2>Add a New Task</h2>
+
+            <form id="task-form">
+                <label for="task-input">Task description</label>
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="task-input"
+                        placeholder="What do you need to do?"
+                        maxlength="150"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" class="add-btn">
+                        + Add Task
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="task-list-section">
+
+            <div class="list-header">
+                <h2>My Tasks</h2>
+
+                <div class="filters" role="group" aria-label="Filter tasks">
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-filter="active">
+                        Active
+                    </button>
+
+                    <button class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+                </div>
+            </div>
+
+            <ul id="task-list" class="task-list"></ul>
+
+            <p id="empty-message" class="empty-message">
+                No tasks here yet. Add your first task!
+            </p>
+
+            <div class="list-footer">
+                <span id="remaining-text">0 tasks remaining</span>
+
+                <button id="clear-completed" class="clear-btn">
+                    Clear Completed
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            <p>TaskFlow &copy; <span id="year"></span></p>
+            <p>Stay focused. Keep moving forward.</p>
+        </footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
